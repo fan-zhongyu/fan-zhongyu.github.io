@@ -147,26 +147,40 @@
   }
 
   if (visitorCount && window.location.hostname === "fan-zhongyu.github.io") {
-    const endpoint = "https://page-views-api.ratneshc.com/api/v1";
-    const query = new URLSearchParams({ site: "fan-zhongyu.github.io", path: "/" });
+    const cacheKey = "homepage-hits-v1";
+    const showCount = (views, cached) => {
+      if (!Number.isSafeInteger(views) || views < 1) return;
+      visitorCount.textContent = new Intl.NumberFormat().format(views) + (cached ? " (last known)" : "");
+      visitorCount.parentElement.hidden = false;
+    };
+    try {
+      showCount(Number(localStorage.getItem(cacheKey)), true);
+    } catch {
+      // Storage can be disabled independently of network access.
+    }
 
-    fetch(`${endpoint}/track?${query}`, { keepalive: true }).catch(() => {
-      // Counting should remain visible even when this individual tracking request fails.
-    });
-
-    fetch(`${endpoint}/views?${query}`)
+    // This request increments and reads the total. Never retry a timed-out hit.
+    const query = new URLSearchParams({ url: "https://fan-zhongyu.github.io/", output: "json" });
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    fetch(`https://hitscounter.dev/api/hit?${query}`, {
+      cache: "no-store",
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      signal: controller.signal,
+    })
       .then((response) => {
         if (!response.ok) throw new Error(`Count failed with status ${response.status}`);
         return response.json();
       })
-      .then(({ views }) => {
-        if (!Number.isFinite(views)) throw new Error("Visitor count was not numeric");
-        visitorCount.textContent = new Intl.NumberFormat().format(views);
-        visitorCount.setAttribute("aria-label", `${views} counted visits`);
+      .then(({ total_hits: views }) => {
+        if (!Number.isSafeInteger(views) || views < 1) return;
+        showCount(views, false);
+        localStorage.setItem(cacheKey, String(views));
       })
       .catch(() => {
-        visitorCount.textContent = "a statistically mysterious number";
-        visitorCount.setAttribute("aria-label", "Visitor count temporarily unavailable");
-      });
+        // Keep the last visible value, or leave the row hidden on first visit.
+      })
+      .finally(() => clearTimeout(timeout));
   }
 })();
