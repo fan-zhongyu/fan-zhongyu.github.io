@@ -152,16 +152,14 @@
               <a class="quiet-link" href="https://biostatistics.sph.brown.edu/" target="_blank" rel="noopener">Biostatistics</a> at Brown University.
             </p>
             <p>
-              I’m interested in statistical genetics, high-dimensional data analysis, optimization, and machine learning. I develop methods to uncover
-              shared genetic architecture across traits and connect GWAS with functional genomic and spatial transcriptomic data.
+              I develop statistical methods to study why different traits share genetic signals and how those signals vary across tissues and cell
+              types. I’m also interested in what genomic foundation models can tell us about the variants we find in genome-wide association studies
+              (GWAS).
             </p>
-            <p>
-              I also care about using data to understand war-related trauma, adolescent mental health, and how families affect one another’s
-              wellbeing.
-            </p>
+            <p>I also study how exposure to war relates to anxiety and depression in Ukrainian adolescents and their caregivers.</p>
             <p class="entry-links">
               <a href="mailto:zhongyu_fan@outlook.com">Email</a> ·
-              <a href="{{ '/assets/pdf/zhongyu-fan-cv.pdf' | relative_url }}" target="_blank" rel="noopener">CV</a> ·
+              <a href="{{ '/assets/pdf/zhongyu-fan-cv.pdf' | relative_url }}?v=60182dcf" target="_blank" rel="noopener">CV</a> ·
               <a href="https://github.com/fan-zhongyu" target="_blank" rel="me noopener">GitHub</a> ·
               <a href="https://www.linkedin.com/in/zhongyu-fan/" target="_blank" rel="me noopener">LinkedIn</a>
             </p>
@@ -172,11 +170,11 @@
       <section aria-labelledby="interests-heading">
         <h2 class="section-heading" id="interests-heading">Research interests</h2>
         <div class="interest-list">
-          <p>Statistical learning · Deep learning · Optimization · High-dimensional data</p>
-          <p>Matrix factorization · Factor analysis · Graph regularization</p>
-          <p>Statistical genetics and genomics · GWAS · Post-GWAS</p>
-          <p>Pleiotropy · Multi-trait analysis · Functional annotation · Spatial transcriptomics</p>
-          <p>Adolescent and family mental health · War-related trauma · Depressive symptoms</p>
+          <p>Integrative statistical modeling · High-dimensional data analysis</p>
+          <p>Matrix factorization · Graph regularization · Optimization</p>
+          <p>Statistical genetics · Post-GWAS analysis · Pleiotropy · Functional annotation</p>
+          <p>Genomic foundation models · GWAS–omics integration · Spatial transcriptomics</p>
+          <p>Alzheimer’s disease · Adolescent mental health · Anxiety and depression</p>
         </div>
       </section>
 
@@ -187,27 +185,40 @@
           <div class="entry-copy">
             <p>
               <strong class="entry-title"
-                >FLARE. FunctionaL Annotation and REgularized Sparse Matrix Factorization for GWAS Summary Statistics</strong
+                >FLARE: Functional Annotation–Regularized Sparse Matrix Factorization for Genetic Association Summary Statistics</strong
               >
             </p>
             <p>
-              Why do very different traits sometimes share the same genetic signals? FLARE uses functional annotations and graph-regularized sparse
-              factorization to uncover shared genetic structure in large collections of GWAS summary statistics. I developed the R/Rcpp algorithm,
-              designed its simulations and benchmarks, and applied it across UK Biobank, FinnGen, All of Us, and Biobank Japan.
+              Why do different traits share genetic signals? I developed FLARE to tease apart those signals in GWAS summary statistics. I’ve since
+              extended it to eQTL data to see which patterns of gene regulation are shared across tissues and cell types.
             </p>
             <p class="entry-links"><span>Manuscript in preparation</span></p>
-            <p class="entry-meta">Graph regularization · Sparse factorization · Functional annotation</p>
+            <p class="entry-meta">Sparse matrix factorization · Functional annotation · GWAS · eQTLs</p>
             <details class="industry-disclosure research-disclosure">
               <summary>Manuscript &amp; details</summary>
               <div class="research-details">
                 <p>
-                  <strong>Graph-Regularized Sparse Factorization Identifies Phenome-Wide Pleiotropic Genetic Factors</strong><br>
-                  Fan, Z., Gao, B., &amp; Ma, Y. · Manuscript in preparation
+                  <strong
+                    >Functional Annotation–Regularized Sparse Factorization Reveals Shared Genetic and Regulatory Architecture Across Traits, Tissues,
+                    and Cell Types</strong
+                  ><br>
+                  Fan, Z., Gao, B., &amp; Ma, Y. (2026).
                 </p>
+                <p>First-author oral presentation accepted for the ENAR 2027 Spring Meeting in Boston, March 2027.</p>
                 <ul>
-                  <li>Developed the R/Rcpp algorithm, including annotation graphs, proximal-gradient fitting, and model selection.</li>
-                  <li>Designed simulations and benchmarks to compare FLARE with existing GWAS factorization methods.</li>
-                  <li>Built reproducible HPC workflows for cross-biobank analyses, factor-level GWAS, and functional enrichment.</li>
+                  <li>
+                    I implemented FLARE in R and Rcpp. It uses a graph Laplacian to incorporate functional annotations and an L1 penalty to keep
+                    variant scores and trait loadings sparse.
+                  </li>
+                  <li>
+                    I compared FLARE with seven other methods and a version without graph regularization. I also tested whether genetic factors
+                    replicated across UK Biobank, FinnGen, All of Us, and Biobank Japan.
+                  </li>
+                  <li>
+                    For HbA1c, we identified distinct genetic components related to blood glucose and red blood cells. Both replicated in two
+                    independent East Asian cohorts.
+                  </li>
+                  <li>I applied FLARE to eQTL summary statistics from 49 tissues in GTEx and 28 cell types in TenK10K.</li>
                 </ul>
                 <p class="entry-meta">Advised by Ying Ma · Co-advised by Boran Gao</p>
               </div>
@@ -237,11 +248,11 @@
           <div class="entry-copy">
             <p><strong class="entry-title">The Ukraine Youth and Family Longitudinal Study</strong></p>
             <p>
-              War affects young people and their families, not just individuals. As lead analyst on a wave-1 study of Ukrainian adolescent–caregiver
-              dyads, I study how war exposure and psychological distress are connected within families. I’m now extending this work to
-              repeated-measures analyses to follow mental health over time.
+              When adolescents are exposed to war, how does that exposure relate to their own mental health and that of their caregivers? I led the
+              first-wave analysis of 1,604 adolescent–caregiver pairs in Ukraine. We looked at anxiety and depression in both members of each pair and
+              asked whether the link between war exposure and adolescent symptoms was stronger when caregivers were also distressed.
             </p>
-            <p>
+            <p class="entry-links">
               <a
                 class="quiet-link"
                 href="https://sites.brown.edu/globalflourishing/research/youth-war-displacement/uls/"
@@ -249,23 +260,35 @@
                 rel="noopener"
                 >Learn more</a
               >
+              · <span>Manuscript in preparation</span>
             </p>
-            <p class="entry-links"><span>Manuscript in preparation</span></p>
             <p class="entry-meta">
               <a class="quiet-link" href="https://davidakenny.net/kkc/kkc.htm" target="_blank" rel="noopener">Dyadic analysis</a> · Logistic GEE ·
-              Longitudinal modelling
+              Sensitivity analyses
             </p>
             <details class="industry-disclosure research-disclosure">
               <summary>Manuscript &amp; details</summary>
               <div class="research-details">
                 <p>
-                  <strong>War Exposure and Psychological Distress in Ukrainian Adolescent-Caregiver Dyads</strong><br>
-                  Fan, Z., Rajasankar, V., Dunsiger, S., Panok, V., Burlaka, V., Serdiuk, O., &amp; Sun, S. · Manuscript in preparation
+                  <strong
+                    >War Exposure and Psychological Distress among Adolescent-Caregiver Dyads in Ukraine: Findings from the Ukraine Longitudinal
+                    Study, 2025</strong
+                  ><br>
+                  Fan, Z., Rajasankar, V., Shebanov, O., Farro, B., Dunsiger, S., Panok, V., Burlaka, V., Serdiuk, O., &amp; Sun, S. (2026).
                 </p>
                 <ul>
-                  <li>Designed and implemented the cross-sectional logistic GEE analysis of 1,604 adolescent–caregiver dyads.</li>
-                  <li>Developed data-cleaning and linkage protocols and prepared analytic and sensitivity-analysis datasets.</li>
-                  <li>Coordinated study-design clarification with Ukrainian collaborators and am extending the work to wave-2 analyses.</li>
+                  <li>
+                    For this cross-sectional study, I matched adolescents’ reports with their caregivers’ reports. Each person answered questions
+                    about their own mental health independently.
+                  </li>
+                  <li>
+                    I used logistic generalized estimating equations to compare associations across family roles and adjusted linear regression to
+                    test whether caregiver distress modified the association in adolescents.
+                  </li>
+                  <li>
+                    I checked the sensitivity of the estimates using 30 multiply imputed datasets, inverse probability weighting, and a school-level
+                    jackknife.
+                  </li>
                 </ul>
                 <p class="entry-meta">Advised by Shufang Sun · Global Mental Health and Flourishing Lab</p>
               </div>
@@ -289,18 +312,24 @@
           <div class="entry-copy">
             <p><strong class="entry-title">Linking GWAS to Spatial Transcriptomics</strong></p>
             <p>
-              What links a complex trait to a particular part of a tissue? I’m working on methods that bring GWAS evidence together with spatial gene
-              expression to localize trait-associated tissue regions, alongside Chichun Tan in the Ma Lab at Brown.
+              Which parts of a tissue are most relevant to a complex trait? In the Ma Lab at Brown, Chichun Tan and I are working on a way to combine
+              GWAS results with spatial maps of gene expression. I built the GWAS preprocessing pipeline and tested our method on tissue samples from
+              an Alzheimer’s study and on an atlas of mouse development.
             </p>
             <p class="entry-links"><span>Work in progress</span></p>
-            <p class="entry-meta">GWAS integration · Spatial transcriptomics · MAGMA</p>
+            <p class="entry-meta">GWAS · Spatial transcriptomics · Alzheimer’s disease</p>
             <details class="industry-disclosure research-disclosure">
               <summary>Research details</summary>
               <div class="research-details">
                 <ul>
-                  <li>Preparing GWAS summary statistics and LD reference panels and deriving gene-level associations with MAGMA.</li>
-                  <li>Contributing to a framework that integrates genetic evidence with spatial gene expression.</li>
-                  <li>Benchmarking spatial localization against scDRS and gsMap on real spatial transcriptomics datasets.</li>
+                  <li>
+                    I used linkage disequilibrium reference panels and MAGMA to derive gene-level association statistics from GWAS summary statistics.
+                  </li>
+                  <li>
+                    I benchmarked our method against gsMap and scDRS on 39 tissue sections spanning controls, early and late Alzheimer’s disease, and
+                    Down syndrome-associated Alzheimer’s disease.
+                  </li>
+                  <li>I also used the MOSTA atlas to compare how the methods localized signals across stages of mouse development.</li>
                 </ul>
                 <p class="entry-meta">Since August 2026 · Advised by Ying Ma</p>
               </div>
@@ -496,7 +525,8 @@
                 ><br>
                 Sc.M. Candidate in Biostatistics
               </p>
-              <p class="industry-blurb">Fisher Graduate Fellowship</p>
+              <p class="industry-blurb">Ron &amp; Stacey Gutfleish Endowed Fund (2026–2027)</p>
+              <p class="industry-blurb">Fisher Graduate Fellowship (2025–2026)</p>
               <p class="entry-meta">Providence, RI</p>
             </div>
           </article>
@@ -545,8 +575,8 @@
             >
             <div class="industry-copy">
               <p class="industry-role">
-                <strong><a class="quiet-link" href="https://www.iqvia.com/" target="_blank" rel="noopener">IQVIA.</a></strong> Part-time Analyst
-                Intern, Management Consulting
+                <strong><a class="quiet-link" href="https://www.iqvia.com/" target="_blank" rel="noopener">IQVIA.</a></strong> Analyst Intern,
+                Management Consulting
               </p>
               <p class="industry-blurb">
                 Supported oncology market strategy through competitive research, expert interviews, clinical evidence synthesis, and quantitative
@@ -621,9 +651,9 @@
             <strong>Programming</strong
             ><span>R · Python (PyTorch, TensorFlow, NumPy, scikit-learn) · C++ (Rcpp) · Linux/Bash/Zsh · MATLAB · SQL</span>
           </p>
-          <p>
-            <strong>GWAS &amp; Omics</strong><span>PLINK/PLINK 2 · LDSC / stratified LDSC · MAGMA · scDRS · gsMap · MTAG · GCTA · FUMA · VEP</span>
-          </p>
+          <p><strong>Statistics</strong><span>glmnet · mice</span></p>
+          <p><strong>GWAS &amp; Omics</strong><span>PLINK/PLINK 2 · LDSC / S-LDSC · MAGMA · scDRS · gsMap · MTAG · GCTA · FUMA · VEP</span></p>
+          <p><strong>Genomic models</strong><span>Evo 2 · AlphaGenome · AlphaGenome 2</span></p>
           <p><strong>HPC</strong><span>Slurm · Reproducible analysis pipelines</span></p>
           <p><strong>Others</strong><span>Git · LaTeX · HTML · Markdown</span></p>
         </div>
